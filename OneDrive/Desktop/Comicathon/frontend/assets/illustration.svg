@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+
+  <defs>
+
+    <!-- Shield fill -->
+    <linearGradient id="shieldFill" x1="80" y1="40" x2="320" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".08"/>
+    </linearGradient>
+
+    <!-- Shield stroke -->
+    <linearGradient id="shieldStroke" x1="80" y1="40" x2="320" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CFFAFE"/>
+    </linearGradient>
+
+    <!-- Pulse line -->
+    <linearGradient id="pulseStroke" x1="60" y1="200" x2="340" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#FFFFFF"/>
+      <stop offset="85%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+  </defs>
+
+  <!-- ===================== -->
+  <!-- Ambient backdrop glow -->
+  <!-- ===================== -->
+  <circle cx="200" cy="200" r="150" fill="#FFFFFF" opacity=".05"/>
+
+  <!-- ===================== -->
+  <!-- AI network - orbit nodes & connecting lines -->
+  <!-- ===================== -->
+  <g stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.5">
+    <line x1="72" y1="96" x2="140" y2="150"/>
+    <line x1="328" y1="104" x2="262" y2="152"/>
+    <line x1="64" y1="268" x2="132" y2="238"/>
+    <line x1="336" y1="276" x2="268" y2="244"/>
+    <line x1="200" y1="46" x2="200" y2="96"/>
+  </g>
+
+  <g>
+    <circle cx="72" cy="96" r="6" fill="url(#nodeGlow)"/>
+    <circle cx="72" cy="96" r="3.5" fill="#FFFFFF"/>
+
+    <circle cx="328" cy="104" r="6" fill="url(#nodeGlow)"/>
+    <circle cx="328" cy="104" r="3.5" fill="#FFFFFF"/>
+
+    <circle cx="64" cy="268" r="5" fill="url(#nodeGlow)"/>
+    <circle cx="64" cy="268" r="3" fill="#FFFFFF"/>
+
+    <circle cx="336" cy="276" r="5" fill="url(#nodeGlow)"/>
+    <circle cx="336" cy="276" r="3" fill="#FFFFFF"/>
+
+    <circle cx="200" cy="46" r="5.5" fill="url(#nodeGlow)"/>
+    <circle cx="200" cy="46" r="3.2" fill="#FFFFFF"/>
+  </g>
+
+  <!-- ===================== -->
+  <!-- Shield -->
+  <!-- ===================== -->
+  <path
+    d="M200 58
+       L296 92
+       C296 92 300 220 200 342
+       C100 220 104 92 104 92
+       Z"
+    fill="url(#shieldFill)"
+    stroke="url(#shieldStroke)"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+
+  <!-- inner hairline echo -->
+  <path
+    d="M200 78
+       L278 106
+       C278 106 281 210 200 316
+       C119 210 122 106 122 106
+       Z"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-opacity=".22"
+    stroke-width="1.5"
+  />
+
+  <!-- ===================== -->
+  <!-- Heartbeat pulse line through the shield -->
+  <!-- ===================== -->
+  <path
+    d="M100 210
+       L152 210
+       L168 178
+       L188 246
+       L206 150
+       L222 210
+       L248 210
+       L262 188
+       L276 210
+       L300 210"
+    fill="none"
+    stroke="url(#pulseStroke)"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- soft glow duplicate of the pulse for a luminous feel -->
+  <path
+    d="M100 210
+       L152 210
+       L168 178
+       L188 246
+       L206 150
+       L222 210
+       L248 210
+       L262 188
+       L276 210
+       L300 210"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-opacity=".5"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#soft)"
+  />
+
+  <!-- pulse origin ring, sits at the heartbeat peak -->
+  <circle cx="206" cy="150" r="7" fill="#FFFFFF"/>
+  <circle cx="206" cy="150" r="16" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="2"/>
+  <circle cx="206" cy="150" r="26" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="1.5"/>
+
+  <!-- ===================== -->
+  <!-- Small connectivity mark, bottom of shield: two linked rings ("Link") -->
+  <!-- ===================== -->
+  <g stroke="#FFFFFF" stroke-width="3" fill="none" opacity=".85">
+    <circle cx="186" cy="278" r="10"/>
+    <circle cx="206" cy="284" r="10"/>
+  </g>
+
+</svg>

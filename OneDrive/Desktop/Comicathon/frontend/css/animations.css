@@ -1,0 +1,587 @@
+/* ==========================================================
+   LifeLink AI
+   animations.css
+   Global Animations
+========================================================== */
+
+/* ==========================
+   FADE UP
+========================== */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================
+   FADE IN
+========================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+/* ==========================
+   SLIDE LEFT
+========================== */
+
+@keyframes slideLeft{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(60px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/* ==========================
+   SLIDE RIGHT
+========================== */
+
+@keyframes slideRight{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-60px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/* ==========================
+   FLOATING HERO
+========================== */
+
+@keyframes heroFloat{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-14px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+/* ==========================
+   IMAGE FLOAT
+========================== */
+
+@keyframes floatImage{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================
+   ICON FLOAT
+========================== */
+
+@keyframes iconFloat{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-20px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+/* ==========================
+   PARTICLE FLOAT
+========================== */
+
+@keyframes floatParticle{
+
+    0%{
+
+        transform:translateY(0);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:translateY(-110vh);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ==========================
+   GRADIENT MOVE
+========================== */
+
+@keyframes gradientMove{
+
+    0%{
+
+        transform:translate(0,0);
+
+    }
+
+    25%{
+
+        transform:translate(-40px,25px);
+
+    }
+
+    50%{
+
+        transform:translate(40px,-30px);
+
+    }
+
+    75%{
+
+        transform:translate(-25px,-15px);
+
+    }
+
+    100%{
+
+        transform:translate(0,0);
+
+    }
+
+}
+
+/* ==========================
+   BLOB ANIMATIONS
+========================== */
+
+@keyframes blobOne{
+
+    0%{
+
+        transform:translate(0,0) scale(1);
+
+    }
+
+    50%{
+
+        transform:translate(60px,40px) scale(1.12);
+
+    }
+
+    100%{
+
+        transform:translate(0,0) scale(1);
+
+    }
+
+}
+
+@keyframes blobTwo{
+
+    0%{
+
+        transform:translate(0,0) scale(1);
+
+    }
+
+    50%{
+
+        transform:translate(-70px,-30px) scale(.92);
+
+    }
+
+    100%{
+
+        transform:translate(0,0) scale(1);
+
+    }
+
+}
+
+@keyframes blobThree{
+
+    0%{
+
+        transform:translate(0,0) scale(1);
+
+    }
+
+    50%{
+
+        transform:translate(35px,-50px) scale(1.08);
+
+    }
+
+    100%{
+
+        transform:translate(0,0) scale(1);
+
+    }
+
+}
+
+/* ==========================
+   ROTATING RINGS
+========================== */
+
+@keyframes ringRotate{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes ringRotateReverse{
+
+    from{
+
+        transform:rotate(360deg);
+
+    }
+
+    to{
+
+        transform:rotate(0deg);
+
+    }
+
+}
+
+/* ==========================
+   HEARTBEAT
+========================== */
+
+@keyframes heartbeat{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    20%{
+
+        transform:scale(1.08);
+
+    }
+
+    40%{
+
+        transform:scale(.96);
+
+    }
+
+    60%{
+
+        transform:scale(1.06);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* ==========================
+   PULSE
+========================== */
+
+@keyframes pulse{
+
+    0%{
+
+        box-shadow:0 0 0 0 rgba(15,118,110,.45);
+
+    }
+
+    70%{
+
+        box-shadow:0 0 0 22px rgba(15,118,110,0);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 0 0 rgba(15,118,110,0);
+
+    }
+
+}
+
+/* ==========================
+   GLOW
+========================== */
+
+@keyframes glow{
+
+    0%{
+
+        filter:brightness(1);
+
+    }
+
+    50%{
+
+        filter:brightness(1.18);
+
+    }
+
+    100%{
+
+        filter:brightness(1);
+
+    }
+
+}
+
+/* ==========================
+   RIPPLE
+========================== */
+
+@keyframes ripple{
+
+    to{
+
+        transform:scale(4);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ==========================
+   SPINNER
+========================== */
+
+@keyframes spin{
+
+    from{
+
+        transform:translate(-50%,-50%) rotate(0deg);
+
+    }
+
+    to{
+
+        transform:translate(-50%,-50%) rotate(360deg);
+
+    }
+
+}
+
+/* ==========================
+   CARD ENTRANCE
+========================== */
+
+.login-card{
+
+    animation:fadeUp .8s ease both;
+
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero{
+
+    animation:slideRight .9s ease both;
+
+}
+
+.hero-image{
+
+    animation:heroFloat 6s ease-in-out infinite;
+
+}
+
+/* ==========================
+   LOGIN
+========================== */
+
+.login-section{
+
+    animation:slideLeft .9s ease both;
+
+}
+
+/* ==========================
+   BUTTON HOVER
+========================== */
+
+.btn-primary:hover{
+
+    animation:glow 1.2s ease infinite;
+
+}
+
+/* ==========================
+   SECURITY BADGE
+========================== */
+
+.security-badge{
+
+    animation:pulse 4s infinite;
+
+}
+
+/* ==========================
+   FLOATING ICONS
+========================== */
+
+.icon{
+
+    animation:iconFloat 7s ease-in-out infinite;
+
+}
+
+.icon:nth-child(2){
+
+    animation-delay:1s;
+
+}
+
+.icon:nth-child(3){
+
+    animation-delay:2s;
+
+}
+
+.icon:nth-child(4){
+
+    animation-delay:3s;
+
+}
+
+.icon:nth-child(5){
+
+    animation-delay:4s;
+
+}
+
+.icon:nth-child(6){
+
+    animation-delay:5s;
+
+}
+
+/* ==========================
+   REDUCED MOTION
+========================== */
+
+@media (prefers-reduced-motion: reduce){
+
+    *{
+
+        animation:none !important;
+
+        transition:none !important;
+
+    }
+
+}

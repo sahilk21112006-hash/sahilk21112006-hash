@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LifeLink AI | Create Guardian Account</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/signup.css">
+</head>
+
+<body>
+
+    <div class="background">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+        <div class="particles">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <div class="floating-icons">
+        <i class="fa-solid fa-heart-pulse icon heart"></i>
+        <i class="fa-solid fa-shield-heart icon shield"></i>
+        <i class="fa-solid fa-notes-medical icon cross"></i>
+        <i class="fa-solid fa-hospital icon hospital"></i>
+        <i class="fa-solid fa-heart icon heart2"></i>
+        <i class="fa-solid fa-stethoscope icon stethoscope"></i>
+    </div>
+
+    <main class="container">
+        <section class="login-card glass">
+
+            <div class="signup-section">
+
+                <div class="brand-row">
+                    <div class="brand-text">
+                        <h1>LifeLink AI</h1>
+                        <p class="hero-text">Become a Guardian for someone you love.</p>
+                    </div>
+                    <img src="assets/signup-illustration.svg" alt="LifeLink AI" class="brand-logo">
+                </div>
+
+                <h2>Create Guardian Account</h2>
+                <p class="subtitle">
+                    Guardians can view a patient's health info only after the patient shares a secure code with them.
+                </p>
+
+                <form id="guardianSignupForm" novalidate>
+
+                    <div class="input-group" id="fullNameGroup">
+                        <label>Full Name</label>
+                        <div class="input-box">
+                            <i class="fa-regular fa-user"></i>
+                            <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="name" required>
+                        </div>
+                        <span class="error-text">Please enter your full name.</span>
+                    </div>
+
+                    <div class="input-group" id="emailGroup">
+                        <label>Email Address</label>
+                        <div class="input-box">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="email" placeholder="Enter your email" autocomplete="email" required>
+                        </div>
+                        <span class="error-text">Please enter a valid email address.</span>
+                    </div>
+
+                    <div class="input-group" id="phoneGroup">
+                        <label>Phone Number</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-phone"></i>
+                            <input type="tel" id="phone" placeholder="Enter your phone number" autocomplete="tel" required>
+                        </div>
+                        <span class="error-text">Please enter a valid phone number.</span>
+                    </div>
+
+                    <div class="input-group" id="passwordGroup">
+                        <label>Password</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" placeholder="Create a password" autocomplete="new-password" required>
+                            <button type="button" id="togglePassword" class="toggle-password"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                        <span class="error-text">Password must be at least 6 characters.</span>
+                    </div>
+
+                    <div class="input-group" id="confirmPasswordGroup">
+                        <label>Confirm Password</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="confirmPassword" placeholder="Confirm your password" autocomplete="new-password" required>
+                        </div>
+                        <span class="error-text">Passwords do not match.</span>
+                    </div>
+
+                    <div class="form-message" id="signupFormMessage"></div>
+
+                    <button class="login-btn" type="submit">Create Guardian Account</button>
+
+                </form>
+
+                <div class="signup">
+                    <p>
+                        Already a guardian?
+                        <a href="guardian-login.html">Login here</a>
+                    </p>
+                    <p style="margin-top:8px;">
+                        <a href="index.html">Back to Patient Login</a>
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+    <script src="guardian-signup.js"></script>
+</body>
+
+</html>

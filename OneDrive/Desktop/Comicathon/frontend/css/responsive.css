@@ -1,0 +1,422 @@
+/* ==========================================================
+   LifeLink AI
+   responsive.css
+   Responsive Layout
+========================================================== */
+
+/* ==========================================================
+   Large Desktop (1400px and below)
+========================================================== */
+
+@media (max-width:1400px){
+
+    .login-card{
+
+        max-width:1050px;
+
+    }
+
+}
+
+/* ==========================================================
+   Laptop (1200px and below)
+========================================================== */
+
+@media (max-width:1200px){
+
+    .container{
+
+        padding:30px;
+
+    }
+
+    .login-card{
+
+        max-width:960px;
+
+    }
+
+    .hero{
+
+        padding:50px;
+
+    }
+
+    .login-section{
+
+        padding:50px;
+
+    }
+
+    .hero-gradient{
+
+        width:290px;
+        height:290px;
+
+    }
+
+    .hero-image{
+
+        width:220px;
+
+    }
+
+}
+
+/* ==========================================================
+   Tablet Landscape (992px and below)
+========================================================== */
+
+@media (max-width:992px){
+
+    .container{
+
+        padding:25px;
+
+    }
+
+    .login-card{
+
+        max-width:520px;
+
+        min-height:auto;
+
+    }
+
+    .hero{
+
+        padding:45px 35px;
+
+    }
+
+    .login-section{
+
+        padding:40px;
+
+    }
+
+    .hero h1{
+
+        font-size:30px;
+
+    }
+
+    .hero-text{
+
+        max-width:420px;
+
+        margin:auto;
+
+    }
+
+}
+
+/* ==========================================================
+   Tablet Portrait (768px and below)
+========================================================== */
+
+@media (max-width:768px){
+
+    .container{
+
+        padding:20px;
+
+    }
+
+    .login-card{
+
+        border-radius:24px;
+
+    }
+
+    .hero{
+
+        padding:40px 25px;
+
+    }
+
+    .hero-gradient{
+
+        width:240px;
+
+        height:240px;
+
+    }
+
+    .hero-image{
+
+        width:180px;
+
+    }
+
+    .hero h1{
+
+        font-size:28px;
+
+    }
+
+    .hero-text{
+
+        font-size:15px;
+
+    }
+
+    .login-section{
+
+        padding:35px 25px;
+
+    }
+
+    .login-section h2{
+
+        font-size:28px;
+
+    }
+
+    .subtitle{
+
+        font-size:15px;
+
+    }
+
+    .floating-icons{
+
+        display:none;
+
+    }
+
+}
+
+/* ==========================================================
+   Mobile (576px and below)
+========================================================== */
+
+@media (max-width:576px){
+
+    .container{
+
+        padding:16px;
+
+    }
+
+    .login-card{
+
+        border-radius:22px;
+
+    }
+
+    .hero{
+
+        padding:30px 20px;
+
+    }
+
+    .hero-gradient{
+
+        width:190px;
+
+        height:190px;
+
+    }
+
+    .hero-image{
+
+        width:145px;
+
+    }
+
+    .hero h1{
+
+        font-size:24px;
+
+    }
+
+    .hero-text{
+
+        font-size:14px;
+
+    }
+
+    .login-section{
+
+        padding:28px 20px;
+
+    }
+
+    .login-section h2{
+
+        font-size:24px;
+
+    }
+
+    .subtitle{
+
+        margin-bottom:28px;
+
+    }
+
+    .input-box{
+
+        height:54px;
+
+    }
+
+    .login-btn{
+
+        height:54px;
+
+        font-size:16px;
+
+    }
+
+    .social-btn{
+
+        height:52px;
+
+        font-size:14px;
+
+    }
+
+    .security-badge{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        gap:8px;
+
+    }
+
+}
+
+/* ==========================================================
+   Small Mobile (400px and below)
+========================================================== */
+
+@media (max-width:400px){
+
+    .hero{
+
+        padding:25px 18px;
+
+    }
+
+    .hero-gradient{
+
+        width:170px;
+
+        height:170px;
+
+    }
+
+    .hero-image{
+
+        width:125px;
+
+    }
+
+    .hero h1{
+
+        font-size:22px;
+
+    }
+
+    .hero-text{
+
+        font-size:13px;
+
+    }
+
+    .login-section{
+
+        padding:22px 18px;
+
+    }
+
+    .login-section h2{
+
+        font-size:22px;
+
+    }
+
+    .input-box{
+
+        height:50px;
+
+    }
+
+    .login-btn{
+
+        height:50px;
+
+    }
+
+    .social-btn{
+
+        height:48px;
+
+        font-size:13px;
+
+    }
+
+}
+
+/* ==========================================================
+   Landscape Phones
+========================================================== */
+
+@media (max-height:700px){
+
+    .container{
+
+        padding:20px;
+
+    }
+
+    .hero{
+
+        padding:30px;
+
+    }
+
+    .login-section{
+
+        padding:30px;
+
+    }
+
+    .hero-gradient{
+
+        width:200px;
+
+        height:200px;
+
+    }
+
+}
+
+/* ==========================================================
+   Very Large Screens
+========================================================== */
+
+@media (min-width:1600px){
+
+    .login-card{
+
+        max-width:1200px;
+
+    }
+
+    .hero{
+
+        padding:70px;
+
+    }
+
+    .login-section{
+
+        padding:70px;
+
+    }
+
+}

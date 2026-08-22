@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLink AI — Advanced Health & Medicine Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Leaflet Map CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+<!-- FontAwesome for Premium Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Separate Premium Stylesheet -->
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/darkmode.css">
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div>
+    <div class="brand"><span class="dot"></span>LifeLink AI</div>
+    <div class="page-label" id="currentTabLabel">Medicine Dashboard</div>
+  </div>
+  <div class="topbar-controls">
+    <div class="offline-badge" id="offlineBadge">
+      <i class="fa-solid fa-plane-slash"></i> Offline Mode
+    </div>
+    <button class="offline-toggle-btn" id="offlineToggleBtn" onclick="toggleOfflineMode()" title="Toggle Offline Simulation">
+      <i class="fa-solid fa-wifi" id="offlineWifiIcon"></i>
+    </button>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+      <i class="fa-solid fa-moon" id="themeIcon"></i>
+    </button>
+    <button class="theme-toggle" onclick="logout()" title="Log Out">
+      <i class="fa-solid fa-right-from-bracket"></i>
+    </button>
+    <div class="avatar" id="avatarDisplay" onclick="switchTab('profile')" title="View Profile">RS</div>
+  </div>
+</div>
+
+<!-- Main Wrap -->
+<div class="wrap">
+
+  <!-- ==================== DASHBOARD TAB ==================== -->
+  <div id="tab-dashboard" class="tab-content active">
+    <!-- Next Dose Hero Card -->
+    <div class="hero">
+      <div class="ring-wrap">
+        <svg width="104" height="104" viewBox="0 0 104 104">
+          <circle class="ring-bg" cx="52" cy="52" r="44"></circle>
+          <circle id="ringFg" class="ring-fg" cx="52" cy="52" r="44" stroke-dasharray="276" stroke-dashoffset="276"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="num" id="ringMinutes">18</div>
+          <div class="unit" id="ringUnit">min left</div>
+        </div>
+      </div>
+      <div class="hero-info">
+        <div class="hero-eyebrow">Next dose</div>
+        <div class="hero-title" id="nextMedName">Metformin · 500mg</div>
+        <div class="hero-sub" id="nextMedTime">Due at 1:30 PM · with lunch</div>
+        <div class="hero-actions">
+          <button class="btn btn-take" onclick="takeUpcomingMed()">
+            <i class="fa-solid fa-check"></i> Mark taken
+          </button>
+          <button class="btn btn-snooze" onclick="snoozeUpcomingMed()">
+            <i class="fa-solid fa-clock"></i> Snooze 10m
+          </button>
+        </div>
+      </div>
+    </div>
+<button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+    <i class="fa-solid fa-moon"></i>
+</button>
+    <!-- Weekly Compliance Strip -->
+    <div class="section-head">
+      <h2>This Week's Track</h2>
+      <span class="count" id="adherenceLabel">6 of 7 days on track</span>
+    </div>
+    <div class="adherence" id="adherenceStrip"></div>
+
+    <!-- AI Compliance Predictor & Scheduler Dashboard -->
+    <div class="ai-card">
+      <div class="ai-card-title">
+        <i class="fa-solid fa-brain"></i>
+        <span>AI Compliance Predictor & Optimizer</span>
+      </div>
+      <div class="ai-status-row">
+        <span>Calibration Status:</span>
+        <span class="prediction-pill" id="aiStatusPill">Needs Update</span>
+      </div>
+      <div class="ai-status-row">
+        <span>Compliance Accuracy:</span>
+        <span id="aiAcc">--</span>
+      </div>
+      <div class="ai-status-row">
+        <span>Optimal Time Shift:</span>
+        <span id="aiShift">--</span>
+      </div>
+      
+      <!-- Interactive Training Log Terminal -->
+      <div class="ai-training-console" id="aiConsole"></div>
+
+      <button class="ai-opt-btn" id="trainBtn" onclick="trainAIModel()">
+        <i class="fa-solid fa-gears"></i> Train compliance model
+      </button>
+
+      <!-- Prediction & recommendations box -->
+      <div class="recommendations-box" id="aiRecBox" style="display: none;">
+        <div class="rec-item">
+          <i class="fa-solid fa-circle-info"></i>
+          <div><strong>Optimal Schedule Shift:</strong> Metformin Noon (13:30) is predicted at 88% delay risk. Shift to 13:45 (with late lunch) for improved compliance.</div>
+        </div>
+        <div class="rec-item">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div><strong>Miss Risk Warning:</strong> Vitamin D3 (08:00) has a 45% omission probability on Sundays. Sync with morning Amlodipine.</div>
+        </div>
+        <button class="btn btn-take" style="width:100%; font-size:12px; margin-top:8px; border: 1px solid var(--border)" onclick="applyAIOptimizations()">
+          <i class="fa-solid fa-magic"></i> Auto-Apply Recommendations
+        </button>
+      </div>
+    </div>
+
+    <!-- Med Checklist Timeline -->
+    <div class="section-head">
+      <h2>Medication Timeline</h2>
+      <span class="count" id="timelineCount"></span>
+    </div>
+    <div id="timeline"></div>
+  </div>
+
+
+  <!-- ==================== MEDICATIONS TAB ==================== -->
+  <div id="tab-medications" class="tab-content">
+    <div class="section-head">
+      <h2>All Scheduled Medications</h2>
+      <span class="count" id="totalMedsCount">6 medications total</span>
+    </div>
+    
+    <div id="medications-list-full"></div>
+  </div>
+
+
+  <!-- ==================== MAPS & HOSPITALS TAB ==================== -->
+  <div id="tab-hospitals" class="tab-content">
+    <div class="section-head">
+      <h2>Emergency Hospital Locator</h2>
+      <button class="btn btn-take btn-sm" onclick="locateUser()">
+        <i class="fa-solid fa-location-crosshairs"></i> Get GPS Location
+      </button>
+    </div>
+
+    <div class="map-card">
+      <div class="location-info">
+        <div style="font-weight: 700; font-size: 14px;">Current Coordinates</div>
+        <div class="loc-coords" id="coordsDisplay">
+          <i class="fa-solid fa-map-pin" style="color:var(--emergency)"></i>
+          <span>Loading coordinates... (Click Get GPS Location)</span>
+        </div>
+      </div>
+      <!-- Interactive Leaflet Map -->
+      <div id="map"></div>
+    </div>
+
+    <div class="section-head">
+      <h2>Closest Medical Centers</h2>
+      <span class="count" id="hospCount">3 Centers Detected</span>
+    </div>
+    <div id="hospitalList" class="hospital-list"></div>
+  </div>
+
+
+  <!-- ==================== DATA SHARE PORTAL TAB ==================== -->
+  <div id="tab-sharing" class="tab-content">
+    <!-- Secure Code Section -->
+    <div class="portal-card">
+      <h3>Guardian Cloud Sync</h3>
+      <p style="font-size: 13px; color: var(--text-soft); margin-top: 6px; line-height: 1.4;">
+        Generate a secure, temporary code so a family member's Guardian app can privately monitor your medications and emergency status.
+      </p>
+
+      <div class="pin-display" id="sharePin">------</div>
+      <div class="pin-timer" id="pinTimer">Generate a code to get started</div>
+
+      <div id="guardianQrWrap" style="display:flex; justify-content:center; margin:14px 0;" hidden>
+        <div id="guardianQrCode"></div>
+      </div>
+
+      <div class="modal-actions" style="margin-top:16px;">
+        <button class="btn btn-cancel" id="generateCodeBtn" onclick="generateNewSharePin()">
+          <i class="fa-solid fa-arrows-rotate"></i> Generate New Code
+        </button>
+        <button class="btn btn-save" id="toggleQrBtn" onclick="toggleGuardianQr()">
+          <i class="fa-solid fa-qrcode"></i> Show QR
+        </button>
+      </div>
+
+      <div style="margin-top:22px; padding-top:18px; border-top:1px solid var(--border);">
+        <h4 style="font-size:14px; margin-bottom:12px;">Connected Guardians</h4>
+        <div id="connectedGuardiansList"></div>
+      </div>
+    </div>
+
+    <!-- Doctor/Hospital Portal Simulator -->
+    <div class="portal-card">
+      <h3>Hospital Console Sync</h3>
+      <p style="font-size: 13px; color: var(--text-soft); margin-top: 6px; line-height: 1.4; margin-bottom:14px;">
+        Test and simulate what a medical dispatcher or emergency room doctor sees when you share this portal.
+      </p>
+      <button class="btn btn-take" style="width:100%; border: 1px solid var(--border);" onclick="openDoctorPortalSim()">
+        <i class="fa-solid fa-user-doctor"></i> Simulate Hospital Portal View
+      </button>
+    </div>
+
+    <!-- Personal Medical ID Card -->
+    <div class="section-head">
+      <h2>Personal Emergency ID Card</h2>
+    </div>
+    <div class="med-id-card">
+      <div class="med-id-header">
+        <div>
+          <h3 style="font-size:16px;">LIFELINK MEDICAL ID</h3>
+          <span style="font-size:11px; opacity:0.8;">DO NOT REMOVE FROM PHONE LOCKSCREEN</span>
+        </div>
+        <div class="avatar" style="background:#fff; color:#0f172a; width:32px; height:32px;" id="medIdAvatar">RS</div>
+      </div>
+      <div style="display:flex; gap:16px; align-items:center;">
+        <div class="med-id-grid" style="flex:1;">
+          <div class="med-id-item">
+            <label>Patient</label>
+            <span style="font-weight:700;" id="medIdPatient">Richard S. (Age 48)</span>
+          </div>
+          <div class="med-id-item">
+            <label>Blood Type</label>
+            <span style="font-weight:700;" id="medIdBlood">A Positive (A+)</span>
+          </div>
+          <div class="med-id-item">
+            <label>Primary Allergies</label>
+            <span style="font-weight:700; color:var(--emergency)" id="medIdAllergy">Penicillin</span>
+          </div>
+          <div class="med-id-item">
+            <label>Emergency Contact</label>
+            <span style="font-weight:700;" id="medIdEmergency">Jassu (9876543210)</span>
+          </div>
+        </div>
+        <div class="med-id-qr">
+          <svg viewBox="0 0 100 100" width="60" height="60">
+            <!-- Simulated QR code drawing -->
+            <rect x="0" y="0" width="25" height="25" fill="#000"/>
+            <rect x="5" y="5" width="15" height="15" fill="#fff"/>
+            <rect x="8" y="8" width="9" height="9" fill="#000"/>
+            <rect x="75" y="0" width="25" height="25" fill="#000"/>
+            <rect x="80" y="5" width="15" height="15" fill="#fff"/>
+            <rect x="83" y="8" width="9" height="9" fill="#000"/>
+            <rect x="0" y="75" width="25" height="25" fill="#000"/>
+            <rect x="5" y="80" width="15" height="15" fill="#fff"/>
+            <rect x="8" y="83" width="9" height="9" fill="#000"/>
+            <rect x="35" y="35" width="30" height="30" fill="#000"/>
+            <rect x="40" y="40" width="20" height="20" fill="#fff"/>
+            <rect x="45" y="45" width="10" height="10" fill="#000"/>
+            <rect x="75" y="75" width="10" height="10" fill="#000"/>
+            <rect x="65" y="65" width="10" height="10" fill="#000"/>
+            <rect x="85" y="60" width="10" height="10" fill="#000"/>
+            <rect x="60" y="85" width="10" height="10" fill="#000"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    
+    <button class="btn btn-save" style="width:100%; padding:14px;" onclick="exportMedicalReport()">
+      <i class="fa-solid fa-file-pdf"></i> Export Adherence Report
+    </button>
+  </div>
+
+
+  <!-- ==================== AI HEALTH COMPANION TAB ==================== -->
+  <div id="tab-chat" class="tab-content">
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="chat-header-info">
+          <div class="chat-bot-avatar">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div>
+            <h4 style="font-weight:800; font-size:15px;">LifeLink AI Assistant</h4>
+            <span style="font-size:11px; opacity:0.85;">Powered by Gemini AI</span>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <select id="chatSessionSelect" class="chat-session-select" onchange="onSelectConversation(this.value)">
+            <option value="new">+ Start New Chat</option>
+          </select>
+          <button class="chat-new-btn" onclick="startNewChat()" title="Start a new chat conversation">
+            <i class="fa-solid fa-plus"></i> New Chat
+          </button>
+        </div>
+      </div>
+      
+      <!-- Messages List -->
+      <div class="chat-messages" id="chatMessages">
+        <!-- Messages loaded dynamically from backend database -->
+      </div>
+
+      <!-- Quick prompts -->
+      <div class="chat-suggested" id="chatSuggestions">
+        <div class="chat-suggested-chip" onclick="sendChatPrompt('What are my morning medicines?')">Morning meds</div>
+        <div class="chat-suggested-chip" onclick="sendChatPrompt('Side effects of Metformin?')">Metformin safety</div>
+        <div class="chat-suggested-chip" onclick="sendChatPrompt('Explain how compliance scoring works.')">Compliance Score</div>
+        <div class="chat-suggested-chip" onclick="sendChatPrompt('What to do if I miss Amlodipine?')">Missed Amlodipine</div>
+      </div>
+
+      <!-- Input box -->
+      <div class="chat-input-area">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Ask about medicines, dosage, emergency..." onkeydown="handleChatKeyDown(event)">
+        <button class="chat-send-btn" id="chatSendBtn" onclick="sendChatMessage()">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== PROFILE TAB ==================== -->
+  <div id="tab-profile" class="tab-content">
+
+    <!-- Profile Hero -->
+    <div class="profile-hero">
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar" id="profileAvatarBig">RS</div>
+        <button class="profile-avatar-edit" onclick="changeProfileAvatarColor()" title="Change avatar color">
+          <i class="fa-solid fa-pen"></i>
+        </button>
+      </div>
+      <div class="profile-name" id="profileHeroName">Richard S.</div>
+      <div class="profile-sub" id="profileHeroSub">richard.s@lifelink.ai · Age 48</div>
+      <div class="profile-badges">
+        <span class="profile-badge"><i class="fa-solid fa-droplet"></i> <span id="profileBadgeBlood">A+</span></span>
+        <span class="profile-badge"><i class="fa-solid fa-triangle-exclamation"></i> <span id="profileBadgeAllergy">Penicillin</span></span>
+        <span class="profile-badge"><i class="fa-solid fa-shield-heart"></i> Verified Medical ID</span>
+      </div>
+      <button class="profile-edit-toggle" id="profileEditToggleBtn" onclick="toggleProfileEdit()">
+        <i class="fa-solid fa-pen-to-square"></i> <span>Edit Profile</span>
+      </button>
+    </div>
+
+    <!-- Unsaved changes bar -->
+    <div class="profile-save-bar" id="profileSaveBar">
+      <button class="btn btn-cancel" style="flex:1;" onclick="cancelProfileEdit()">Cancel</button>
+      <button class="btn btn-save" style="flex:2;" onclick="saveProfileChanges()">
+        <i class="fa-solid fa-check"></i> Save changes
+      </button>
+    </div>
+
+    <!-- Personal Info -->
+    <div class="profile-card">
+      <h3><i class="fa-solid fa-id-card"></i> Personal Information</h3>
+      <div class="profile-grid" id="profileViewGrid">
+        <div class="profile-field-static"><label>Full Name</label><span id="pvName">Richard S.</span></div>
+        <div class="profile-field-static"><label>Age</label><span id="pvAge">48</span></div>
+        <div class="profile-field-static"><label>Gender</label><span id="pvGender">Male</span></div>
+        <div class="profile-field-static"><label>Blood Type</label><span id="pvBlood">A+</span></div>
+        <div class="profile-field-static"><label>Email</label><span id="pvEmail">richard.s@lifelink.ai</span></div>
+        <div class="profile-field-static"><label>Phone</label><span id="pvPhone">+1 555-0142</span></div>
+        <div class="profile-field-static" style="grid-column:1 / -1;"><label>Primary Allergies</label><span id="pvAllergy">Penicillin</span></div>
+      </div>
+      <div class="profile-grid" id="profileEditGrid" style="display:none;">
+        <div class="field"><label>Full Name</label><input type="text" id="peName"></div>
+        <div class="field"><label>Age</label><input type="number" id="peAge" min="1" max="120"></div>
+        <div class="field">
+          <label>Gender</label>
+          <select id="peGender">
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Blood Type</label>
+          <select id="peBlood">
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+        </div>
+        <div class="field"><label>Email</label><input type="email" id="peEmail"></div>
+        <div class="field"><label>Phone</label><input type="tel" id="peId"></div>
+        <div class="field" style="grid-column:1 / -1;"><label>Primary Allergies</label><input type="text" id="peAllergy" placeholder="e.g. Penicillin, Peanuts"></div>
+      </div>
+    </div>
+
+    <!-- Emergency & Guardian Info -->
+    <div class="profile-card">
+      <h3><i class="fa-solid fa-user-shield"></i> Emergency &amp; Guardian Details</h3>
+      <div class="profile-grid" id="profileEmergencyView">
+        <div class="profile-field-static"><label>Emergency Contact</label><span id="pvEmName">Jassu</span></div>
+        <div class="profile-field-static"><label>Contact Number</label><span id="pvEmPhone">9876543210</span></div>
+        <div class="profile-field-static"><label>Guardian Name</label><span id="pvGuardian">Sarah S.</span></div>
+        <div class="profile-field-static"><label>Home Address</label><span id="pvAddress">Not set</span></div>
+      </div>
+      <div class="profile-grid" id="profileEmergencyEdit" style="display:none;">
+        <div class="field"><label>Emergency Contact</label><input type="text" id="peEmName"></div>
+        <div class="field"><label>Contact Number</label><input type="tel" id="peEmPhone"></div>
+        <div class="field"><label>Guardian Name</label><input type="text" id="peGuardian"></div>
+        <div class="field"><label>Home Address</label><input type="text" id="peAddress" placeholder="Optional"></div>
+      </div>
+    </div>
+
+    <!-- Preferences -->
+    <div class="profile-card">
+      <h3><i class="fa-solid fa-sliders"></i> App Preferences</h3>
+      <div class="profile-row">
+        <div class="profile-row-label">
+          <i class="fa-solid fa-moon"></i>
+          <div>
+            Dark Mode
+            <div class="profile-row-desc">Easier on the eyes at night</div>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="profileDarkToggle" onchange="toggleThemeFromProfile()">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+      <div class="profile-row">
+        <div class="profile-row-label">
+          <i class="fa-solid fa-bell"></i>
+          <div>
+            Dose Reminders
+            <div class="profile-row-desc">Get notified before each dose</div>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="profileNotifToggle" checked onchange="saveProfile()">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+      <div class="profile-row">
+        <div class="profile-row-label">
+          <i class="fa-solid fa-wifi-slash"></i>
+          <div>
+            Offline Mode
+            <div class="profile-row-desc">Simulate zero-connectivity</div>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="profileOfflineToggle" onchange="toggleOfflineMode()">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Account Actions -->
+    <div class="profile-card">
+      <h3><i class="fa-solid fa-lock"></i> Account &amp; Data</h3>
+      <button class="profile-action-btn" onclick="window.location.href='../forgot-password.html'">
+        <i class="fa-solid fa-key"></i> Change Password <i class="fa-solid fa-chevron-right chev"></i>
+      </button>
+      <button class="profile-action-btn" onclick="exportMedicalReport()">
+        <i class="fa-solid fa-file-arrow-down"></i> Export Medical Report <i class="fa-solid fa-chevron-right chev"></i>
+      </button>
+      <button class="profile-action-btn" onclick="switchTab('sharing')">
+        <i class="fa-solid fa-share-nodes"></i> Guardian Data Sharing <i class="fa-solid fa-chevron-right chev"></i>
+      </button>
+      <button class="profile-action-btn danger" onclick="resetProfileData()">
+        <i class="fa-solid fa-trash"></i> Reset Local Data <i class="fa-solid fa-chevron-right chev"></i>
+      </button>
+      <button class="profile-action-btn danger" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Log Out <i class="fa-solid fa-chevron-right chev"></i>
+      </button>
+    </div>
+
+    <div style="text-align:center; font-size:11px; color:var(--text-soft); margin-top:4px;">
+      LifeLink AI · Profile data is stored locally on this device
+    </div>
+  </div>
+
+
+  <!-- ==================== OFFLINE EMERGENCY PANEL ==================== -->
+  <div id="tab-offline" class="tab-content">
+    <div class="offline-panel" style="border-color: var(--emergency);">
+      <h3 style="color:var(--emergency); display:flex; align-items:center; gap:8px;">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Offline Emergency Dispatcher</span>
+      </h3>
+      <p style="font-size: 13px; color: var(--text-soft); margin-top: 6px; line-height: 1.4;">
+        Offline protocol allows you to immediately dispatch vital data and location grids even with poor network conditions.
+      </p>
+
+      <div class="modal-actions" style="margin-top:16px;">
+        <button class="btn btn-save" style="background:var(--emergency); flex:1;" onclick="compileOfflineSMS()">
+          <i class="fa-solid fa-comment-sms"></i> Compile SOS SMS
+        </button>
+        <button class="btn btn-cancel" style="border-color:var(--emergency); color:var(--emergency); flex:1;" onclick="triggerDirectOfflineCall()">
+          <i class="fa-solid fa-phone"></i> Emergency Call
+        </button>
+      </div>
+    </div>
+
+    <!-- First Aid Guidelines -->
+    <div class="offline-panel">
+      <h3>Offline First Aid Guidelines</h3>
+      <p style="font-size: 12px; color: var(--text-soft); margin-top: 4px;">Locally saved for zero-connectivity situations.</p>
+      
+      <div class="cpr-card">
+        <h4 style="color:var(--emergency); font-size:14px;"><i class="fa-solid fa-heart-pulse"></i> Cardiopulmonary Resuscitation (CPR)</h4>
+        <ol class="cpr-steps">
+          <li><strong>Check safety:</strong> Verify scene safety. Tap patient's shoulder, shout "Are you OK?".</li>
+          <li><strong>Call for assistance:</strong> Dial 911 / trigger LifeLink SOS.</li>
+          <li><strong>Compressions:</strong> Place hands on center of chest. Push hard and fast (100–120 beats/min, e.g., to "Staying Alive").</li>
+          <li><strong>Breaths:</strong> If trained, open airway and deliver 2 rescue breaths after 30 compressions. Repeat.</li>
+        </ol>
+      </div>
+
+      <div class="cpr-card" style="background:rgba(245, 158, 11, 0.05); border-color: rgba(245, 158, 11, 0.2);">
+        <h4 style="color:var(--warning); font-size:14px;"><i class="fa-solid fa-capsules"></i> Drug Overdose Protocol</h4>
+        <ol class="cpr-steps">
+          <li>Try to identify the specific medication and dosage consumed.</li>
+          <li>Do NOT induce vomiting unless explicitly directed by Poison Control.</li>
+          <li>Lay patient on their side (recovery position) to clear airway.</li>
+          <li>Keep the container/bottle to show responding paramedics.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:40px"></div>
+</div>
+
+
+<!-- Floating Action Group -->
+<div class="fab-group">
+  <button class="fab-action fab-sos" onclick="triggerSOSCountdown()" title="EMERGENCY SOS">
+    <i class="fa-solid fa-phone-volume"></i>
+  </button>
+  <button class="fab-action fab-add" onclick="openModal()" title="Add Medicine">
+    <i class="fa-solid fa-plus"></i>
+  </button>
+</div>
+
+
+<!-- Bottom Nav Bar -->
+<div class="nav-bar">
+  <button class="nav-item active" onclick="switchTab('dashboard')" id="nav-dashboard">
+    <i class="fa-solid fa-house-medical"></i>
+    <span>Dashboard</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('medications')" id="nav-medications">
+    <i class="fa-solid fa-pills"></i>
+    <span>Meds</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('hospitals')" id="nav-hospitals">
+    <i class="fa-solid fa-map-location-dot"></i>
+    <span>Hospitals</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('sharing')" id="nav-sharing">
+    <i class="fa-solid fa-share-nodes"></i>
+    <span>Sharing</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('chat')" id="nav-chat">
+    <i class="fa-solid fa-comments"></i>
+    <span>AI Chat</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('offline')" id="nav-offline">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <span>Emergency</span>
+  </button>
+  <button class="nav-item" onclick="switchTab('profile')" id="nav-profile">
+    <i class="fa-solid fa-user"></i>
+    <span>Profile</span>
+  </button>
+</div>
+
+
+<!-- Add Medicine Modal Overlay -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Add a Medicine</h3>
+      <button class="close-modal-btn" onclick="closeModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="field">
+      <label>Medicine Name</label>
+      <input type="text" id="inpName" placeholder="e.g. Amlodipine">
+    </div>
+    <div class="field">
+      <label>Dosage</label>
+      <input type="text" id="inpDose" placeholder="e.g. 5mg, 1 tablet">
+    </div>
+    <div class="field">
+      <label>Time</label>
+      <input type="time" id="inpTime" value="08:00">
+    </div>
+    <div class="field">
+      <label>Note (optional)</label>
+      <input type="text" id="inpNote" placeholder="e.g. take with food">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-save" onclick="addMedicine()">Save reminder</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- SOS calling simulator Overlay -->
+<div class="sos-overlay" id="sosOverlay">
+  <!-- Countdown Screen -->
+  <div class="sos-countdown-screen" id="sosCountdownScreen">
+    <div class="sos-countdown-circle" id="sosCountdownNumber">5</div>
+    <h2 style="font-size:24px; font-weight:800; margin-bottom:8px;">Triggering Emergency Voice Call</h2>
+    <p style="color:var(--text-soft); font-size:14px; margin-bottom:30px; padding:0 20px;">
+      LifeLink will automatically share your medical ID, live coordinates, and connect to a dispatcher.
+    </p>
+    <button class="btn btn-cancel" style="background:#fff; color:#000; padding:14px 28px; font-size:15px; border-radius:30px;" onclick="cancelSOS()">
+      Cancel Dispatch
+    </button>
+  </div>
+
+  <!-- Active Call Interface -->
+  <div class="sos-active-call" id="sosActiveCall">
+    <div class="call-avatar">
+      <i class="fa-solid fa-headset"></i>
+    </div>
+    <div class="call-status" id="callStatusText">DIALING DISPATCH...</div>
+    <div class="call-name" id="callDispatcherName">LIFELINK CENTRAL HUB</div>
+    <div class="call-timer" id="callTimer">00:00</div>
+
+    <!-- Waveform animation mock -->
+    <div style="display:flex; justify-content:center; gap:4px; height:32px; margin-bottom:20px; align-items:center;">
+      <div style="width:3px; background:var(--emergency); animation: waveHeight 0.5s infinite alternate;" class="wave-bar"></div>
+      <div style="width:3px; background:var(--emergency); animation: waveHeight 0.7s infinite alternate 0.1s;" class="wave-bar"></div>
+      <div style="width:3px; background:var(--emergency); animation: waveHeight 0.4s infinite alternate 0.2s;" class="wave-bar"></div>
+      <div style="width:3px; background:var(--emergency); animation: waveHeight 0.8s infinite alternate 0.15s;" class="wave-bar"></div>
+      <div style="width:3px; background:var(--emergency); animation: waveHeight 0.6s infinite alternate 0.3s;" class="wave-bar"></div>
+    </div>
+    
+    <style>
+      @keyframes waveHeight {
+        0% { height: 6px; }
+        100% { height: 28px; }
+      }
+    </style>
+
+    <!-- Transcripts -->
+    <div class="call-transcript" id="callTranscript">
+      <div class="transcript-msg operator">[System] Initiating call signal...</div>
+    </div>
+
+    <!-- Quick Dialogs -->
+    <div class="call-quick-responses" id="callResponses" style="display:none;">
+      <div class="qr-chip" onclick="speakSOS('I missed my dose and feel dizzy')">Dizzy / Sick</div>
+      <div class="qr-chip" onclick="speakSOS('I have severe chest tightness')">Chest Tightness</div>
+      <div class="qr-chip" onclick="speakSOS('False alarm, I am fine')">Cancel / False Alarm</div>
+    </div>
+
+    <div class="call-controls">
+      <button class="call-btn" id="callMuteBtn" onclick="toggleCallMute()">
+        <i class="fa-solid fa-microphone-slash"></i>
+      </button>
+      <button class="call-btn call-btn-end" onclick="hangUpSOS()">
+        <i class="fa-solid fa-phone-slash"></i>
+      </button>
+      <button class="call-btn" id="callSpeakerBtn" onclick="toggleCallSpeaker()">
+        <i class="fa-solid fa-volume-high"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Mock Doctor Dashboard View Modal -->
+<div class="doctor-view-overlay" id="doctorOverlay">
+  <div class="doctor-view-modal">
+    <div class="doctor-view-header">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="pulse-indicator"></span>
+        <h4 style="font-weight:800;">Hospital ER Dashboard (Receiver View)</h4>
+      </div>
+      <button class="close-modal-btn" style="background:#334155; color:#fff;" onclick="closeDoctorPortalSim()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="doctor-view-content">
+      <div style="background:#fff; border:1px solid #cbd5e1; padding:16px; border-radius:12px; margin-bottom:16px; color:#1e293b;">
+        <div style="font-size:11px; font-weight:700; color:var(--primary); margin-bottom:4px;">SYNCED PATIENT FILE</div>
+        <h3 style="font-size:18px; font-weight:800; margin-bottom:8px;" id="docPatientName">Richard S. (Male, 48)</h3>
+        
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:12px; margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
+          <div><strong>Blood Type:</strong> <span id="docBlood">A+</span></div>
+          <div><strong>Allergies:</strong> <span id="docAllergy">Penicillin</span></div>
+          <div><strong>Guardian:</strong> <span id="docGuardian">Sarah S.</span></div>
+          <div><strong>Live Location:</strong> <span id="docLocationText">40.7128, -74.0060</span></div>
+        </div>
+      </div>
+
+      <div style="background:#fff; border:1px solid #cbd5e1; padding:16px; border-radius:12px; color:#1e293b;">
+        <div style="font-size:11px; font-weight:700; color:var(--primary); margin-bottom:8px;">MEDICATION ADHERENCE REPORT</div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:13px;">
+          <span>Weekly Adherence Score:</span>
+          <span style="font-weight:700; color:var(--success);">85.7% (Excellent)</span>
+        </div>
+        
+        <table style="width:100%; border-collapse:collapse; font-size:12px; margin-top:8px;">
+          <thead>
+            <tr style="border-bottom:1.5px solid #cbd5e1; text-align:left; color:#64748b;">
+              <th style="padding:4px 0;">Medicine</th>
+              <th>Dosage</th>
+              <th>Time</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="doctorTableBody">
+            <!-- Populated via Javascript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Leaflet Map Javascript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<!-- QR generator for Guardian linking (small, dependency-free) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<!-- Separate Premium Application Logic -->
+<script src="app.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

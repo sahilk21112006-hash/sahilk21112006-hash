@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LifeLink AI | Guardian Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="background">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+        <div class="particles">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <div class="floating-icons">
+        <i class="fa-solid fa-heart-pulse icon heart"></i>
+        <i class="fa-solid fa-shield-heart icon shield"></i>
+        <i class="fa-solid fa-notes-medical icon cross"></i>
+        <i class="fa-solid fa-hospital icon hospital"></i>
+        <i class="fa-solid fa-heart icon heart2"></i>
+        <i class="fa-solid fa-stethoscope icon stethoscope"></i>
+    </div>
+
+    <main class="container">
+
+        <section class="login-card glass">
+
+            <div class="hero">
+                <div class="hero-gradient">
+                    <img src="assets/illustration.svg" class="hero-image" alt="LifeLink AI Guardian Illustration">
+                </div>
+                <h1>LifeLink AI</h1>
+                <p class="hero-text">
+                    Stay connected to the people you care for.
+                </p>
+            </div>
+
+            <div class="login-section">
+
+                <div class="view" id="loginView">
+
+                    <div class="role-switch" style="display:flex; justify-content:center; gap:8px; margin-bottom:22px;">
+                        <a href="index.html" class="social-btn" style="text-decoration:none; padding:8px 16px; font-size:13px;">
+                            <i class="fa-solid fa-user"></i> Patient Login
+                        </a>
+                        <span class="social-btn" style="padding:8px 16px; font-size:13px; background:var(--primary); color:#fff; border-color:var(--primary); pointer-events:none;">
+                            <i class="fa-solid fa-user-shield"></i> Guardian Login
+                        </span>
+                    </div>
+
+                    <h2>Guardian Dashboard 🛡️</h2>
+
+                    <p class="subtitle">
+                        Sign in to monitor the health and safety of the people who count on you.
+                    </p>
+
+                    <form id="guardianLoginForm" novalidate>
+
+                        <div class="input-group" id="loginEmailGroup">
+                            <label>Email Address</label>
+                            <div class="input-box">
+                                <i class="fa-regular fa-envelope"></i>
+                                <input type="email" id="loginEmail" placeholder="Enter your email"
+                                    autocomplete="username" required>
+                            </div>
+                            <span class="error-text">Please enter a valid email address.</span>
+                        </div>
+
+                        <div class="input-group" id="loginPasswordGroup">
+                            <label>Password</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-lock"></i>
+                                <input id="password" type="password" placeholder="Enter your password"
+                                    autocomplete="current-password" required>
+                                <button type="button" id="togglePassword" class="toggle-password">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                            <span class="error-text">Password must be at least 6 characters.</span>
+                        </div>
+
+                        <div class="form-message" id="loginFormMessage"></div>
+
+                        <div class="forgot">
+                            <a href="guardian-forgot-password.html">Forgot Password?</a>
+                        </div>
+
+                        <button class="login-btn" type="submit">Login as Guardian</button>
+
+                    </form>
+
+                    <div class="signup">
+                        <p>
+                            New guardian?
+                            <a href="guardian-signup.html">Create Guardian Account</a>
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="guardian-login.js"></script>
+</body>
+
+</html>

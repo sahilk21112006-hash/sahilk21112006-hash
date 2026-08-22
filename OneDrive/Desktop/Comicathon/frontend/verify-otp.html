@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP | LifeLink AI</title>
+    <meta name="description" content="Enter the verification code sent to your email.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/forgot.css">
+</head>
+<body>
+
+    <div class="background">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+    </div>
+
+    <main class="container">
+        <section class="login-card glass">
+            <div class="forgot-section">
+                <div class="view" id="formView">
+
+                    <div class="forgot-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <h2>Verify Your Identity</h2>
+
+                    <p class="subtitle">
+                        We sent a 6-digit verification code to
+                        <span class="email-sent-to" id="maskedEmail">your email</span>.
+                    </p>
+
+                    <form id="verifyOtpForm" novalidate>
+
+                        <div class="input-group" id="otpGroup">
+                            <div class="otp-boxes" id="otpBoxes" role="group" aria-label="6-digit verification code">
+                                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="0" aria-label="Digit 1">
+                                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="1" aria-label="Digit 2">
+                                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="2" aria-label="Digit 3">
+                                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="3" aria-label="Digit 4">
+                                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="4" aria-label="Digit 5">
+                                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="5" aria-label="Digit 6">
+                            </div>
+
+                            <!-- Hidden field carries the assembled OTP; also allows paste-anywhere -->
+                            <input type="hidden" id="otp" autocomplete="one-time-code">
+                        </div>
+
+                        <div class="otp-expiry" id="otpExpiry">Code expires in 10:00</div>
+
+                        <div class="form-message" id="message"></div>
+
+                        <button type="submit" class="login-btn" id="verifyOtpButton">
+                            <span class="btn-label">Verify OTP</span>
+                        </button>
+
+                    </form>
+
+                    <div class="resend-row">
+                        <span>Didn't get it?</span>
+                        <button class="resend-btn" id="resendOtpButton" type="button" disabled>
+                            Resend OTP in <span id="resendCountdown">30</span>s
+                        </button>
+                    </div>
+
+                    <a href="forgot-password.html" class="back-link" id="backLink">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Use a different email
+                    </a>
+
+                    <div class="security-badge">
+                        <i class="fa-solid fa-shield-heart"></i>
+                        <span>Protected by AI-powered identity verification</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="verify-otp.js"></script>
+</body>
+</html>

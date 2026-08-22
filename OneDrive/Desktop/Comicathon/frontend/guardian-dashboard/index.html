@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guardian Dashboard | LifeLink AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> LifeLink AI <span class="badge-role">Guardian</span></div>
+    <div class="topbar-controls">
+      <button class="icon-btn" id="themeToggle" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <button class="icon-btn" id="logoutBtn" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="page-head">
+      <div>
+        <h1>Guardian Dashboard</h1>
+        <p class="muted" id="guardianGreeting">Welcome back</p>
+      </div>
+      <button class="btn btn-primary" id="linkPatientBtn">
+        <i class="fa-solid fa-plus"></i> Link a Patient
+      </button>
+    </div>
+
+    <!-- No patients state -->
+    <section class="card empty-state" id="noPatientsState" hidden>
+      <i class="fa-solid fa-user-group empty-icon"></i>
+      <h3>No patients linked yet.</h3>
+      <p class="muted">Enter or scan a Guardian Code shared by the patient to start monitoring their care.</p>
+      <a href="../guardian-link.html" class="btn btn-primary">
+        <i class="fa-solid fa-link"></i> Enter or Scan a Guardian Code
+      </a>
+    </section>
+
+    <!-- Patient switcher -->
+    <div class="patient-switcher" id="patientSwitcher" hidden></div>
+
+    <div id="patientView" hidden>
+
+      <div class="grid-2">
+        <section class="card">
+          <h3><i class="fa-solid fa-id-card"></i> Patient Overview</h3>
+          <div class="kv-grid" id="patientOverview"></div>
+        </section>
+
+        <section class="card">
+          <h3><i class="fa-solid fa-heart-pulse"></i> Patient Status</h3>
+          <div class="kv-grid" id="patientStatus"></div>
+          <p class="muted small" id="statusNote" style="margin-top:10px;"></p>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="section-head">
+          <h3><i class="fa-solid fa-pills"></i> Medications</h3>
+          <span class="count" id="medCount"></span>
+        </div>
+        <div id="medicineList" class="medicine-list"></div>
+      </section>
+
+      <section class="card">
+        <h3><i class="fa-solid fa-truck-medical"></i> Emergency Information</h3>
+        <div id="emergencyInfo"></div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
